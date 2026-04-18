@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PakWheels Clone - Extended UML Class Diagram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 13px;
+        }
+        
+        .canvas {
+            background: white;
+            border: 1px solid #ccc;
+            padding: 30px;
+            border-radius: 4px;
+            overflow-x: auto;
+            min-height: 800px;
+            position: relative;
+        }
+        
+        .diagram-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: flex-start;
+            min-width: 1400px;
+        }
+        
+        /* CLASS BOX STYLES */
+        .class-box {
+            width: 280px;
+            border: 2px solid #333;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .class-box:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transform: translateY(-3px);
+        }
+        
+        .class-box.vehicle-color { background: #d4e6f1; }
+        .class-box.user-color { background: #c8e6c9; }
+        .class-box.listing-color { background: #fff9c4; }
+        .class-box.message-color { background: #f8bbd0; }
+        .class-box.marketplace-color { background: #e0bee7; }
+        .class-box.engine-color { background: #ffccbc; }
+        .class-box.new-color { background: #ffebee; }
+        
+        .class-header {
+            border-bottom: 2px solid #333;
+            padding: 8px 10px;
+            font-weight: bold;
+            font-size: 13px;
+            background: rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .class-name {
+            flex: 1;
+        }
+        
+        .class-name.abstract {
+            font-style: italic;
+        }
+        
+        .interface-tag {
+            font-size: 9px;
+            background: #2196F3;
+            color: white;
+            padding: 2px 4px;
+            border-radius: 2px;
+            margin-left: 4px;
+            font-style: italic;
+        }
+        
+        .new-tag {
+            font-size: 9px;
+            background: #f44336;
+            color: white;
+            padding: 2px 4px;
+            border-radius: 2px;
+            margin-left: 4px;
+        }
+        
+        .class-body {
+            padding: 8px 10px;
+            font-size: 11px;
+            line-height: 1.4;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .attributes {
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+        }
+        
+        .attribute {
+            padding: 2px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+        }
+        
+        .method {
+            padding: 2px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+        }
+        
+        .visibility {
+            color: #666;
+            font-weight: bold;
+            margin-right: 2px;
+        }
+        
+        .static {
+            text-decoration: underline;
+        }
+        
+        .type {
+            color: #d32f2f;
+        }
+        
+        .const-marker {
+            color: #999;
+            font-size: 9px;
+        }
+        
+        /* RELATIONSHIPS SECTION */
+        .relationships-section {
+            margin-top: 40px;
+            padding: 20px;
+            background: #fafafa;
+            border-top: 2px solid #ddd;
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 2px solid #333;
+            padding-bottom: 8px;
+        }
+        
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .legend-item {
+            font-size: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .legend-icon {
+            flex-shrink: 0;
+        }
+        
+        .rel-box {
+            border-left: 4px solid #2196F3;
+            padding: 12px;
+            margin-bottom: 12px;
+            background: white;
+            border-radius: 2px;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+        
+        .rel-title {
+            font-weight: bold;
+            color: #d32f2f;
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+        
+        .rel-detail {
+            color: #555;
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+        }
+        
+        /* SECTION GROUPS */
+        .section-group {
+            margin-bottom: 40px;
+        }
+        
+        .group-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 30px 0 20px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #2196F3;
+            color: #2196F3;
+        }
+        
+        .group-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .relationship-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 15px;
+        }
+        
+        svg.connector {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .info-note {
+            padding: 15px;
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            margin-top: 20px;
+            font-size: 11px;
+            border-radius: 2px;
+            color: #1976d2;
+        }
+        
+        .scrollbar::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        .scrollbar::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        
+        @media (max-width: 1200px) {
+            .diagram-container {
+                min-width: auto;
+            }
+            
+            .class-box {
+                width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚗 PakWheels Clone - Extended UML Class Diagram</h1>
+        <p>Complete System Design: Assignment 1 (UML) + Assignment 2 (C++ Implementation)</p>
+    </div>
+    
+    <!-- LEGEND -->
+    <div class="legend">
+        <div class="legend-item">
+            <div class="legend-icon">🔵</div>
+            <div>
+                <strong style="color: #2196F3;">Composition (◆—)</strong>
+                <br><span style="font-size: 10px; color: #666;">Owns by value; destroyed together (Car ◆ Vehicle, Car ◆ Engine, Listing ◆ Car)</span>
+            </div>
+        </div>
+        <div class="legend-item">
+            <div class="legend-icon">◇</div>
+            <div>
+                <strong style="color: #FF9800;">Aggregation (◇—)</strong>
+                <br><span style="font-size: 10px; color: #666;">Reference only; object survives (Seller/Buyer ◇ Listing, MarketPlace ◇ all)</span>
+            </div>
+        </div>
+        <div class="legend-item">
+            <div class="legend-icon">△</div>
+            <div>
+                <strong style="color: #4CAF50;">Inheritance (—|▶)</strong>
+                <br><span style="font-size: 10px; color: #666;">Extends/implements (Car extends Vehicle, Seller extends User)</span>
+            </div>
+        </div>
+        <div class="legend-item">
+            <div class="legend-icon" style="color: #f44336;">🆕</div>
+            <div>
+                <strong style="color: #f44336;">New Classes (Assignment 2)</strong>
+                <br><span style="font-size: 10px; color: #666;">Added implementation details not in original UML</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="canvas scrollbar">
+        <!-- VEHICLE HIERARCHY SECTION -->
+        <div class="section-group">
+            <div class="group-title">🚙 VEHICLE HIERARCHY - Implements IVehicle</div>
+            <div class="group-container">
+                <!-- Vehicle Abstract Base -->
+                <div class="class-box vehicle-color">
+                    <div class="class-header">
+                        <span class="class-name abstract">Vehicle</span>
+                        <span class="interface-tag">Abstract</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">#</span>vehicleID: <span class="type">int</span> <span class="const-marker">[const]</span></div>
+                            <div class="attribute"><span class="visibility">#</span>brand: <span class="type">string</span></div>
+                            <div class="attribute"><span class="visibility">#</span>model: <span class="type">string</span></div>
+                            <div class="attribute"><span class="visibility">#</span>year: <span class="type">int</span></div>
+                            <div class="attribute"><span class="visibility">#</span>price: <span class="type">double</span></div>
+                            <div class="attribute"><span class="visibility">#</span>mileage: <span class="type">double</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>displayDetails()* : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>calculateTax()* : <span class="type">double</span></div>
+                            <div class="method"><span class="visibility">+</span>getPriceValue() : <span class="type">double</span></div>
+                            <div class="method"><span class="visibility">+</span>updatePrice(newPrice) : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>calculateDepreciation() : <span class="type">double</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Car Class -->
+                <div class="class-box vehicle-color">
+                    <div class="class-header">
+                        <span class="class-name">Car</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">-</span>engine: <span class="type">Engine</span> ◆</div>
+                            <div class="attribute"><span class="visibility">#</span>bodyType: <span class="type">string</span></div>
+                            <div class="attribute"><span class="visibility">#</span>color: <span class="type">string</span></div>
+                            <div class="attribute"><span class="visibility">#</span>doors: <span class="type">int</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>displayCarInfo() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>changeColor(newColor) : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>isFamilyCar() : <span class="type">bool</span></div>
+                            <div class="method"><span class="visibility">+</span>comparePrice(other) : <span class="type">void</span></div>
+                            <div class="method" style="color: #999; font-size: 9px;">... extends Vehicle</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SportsCar Class -->
+                <div class="class-box vehicle-color">
+                    <div class="class-header">
+                        <span class="class-name">SportsCar</span>
+                        <span class="new-tag">NEW</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">-</span>topSpeed: <span class="type">int</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>displayDetails()* : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>calculateTax()* : <span class="type">double</span></div>
+                            <div class="method" style="color: #f44336; font-size: 9px;">▶ Returns 10% tax</div>
+                            <div class="method" style="color: #999; font-size: 9px;">... extends Car</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bike Class -->
+                <div class="class-box vehicle-color">
+                    <div class="class-header">
+                        <span class="class-name">Bike</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">-</span>electric: <span class="type">bool</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>displayDetails()* : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>calculateTax()* : <span class="type">double</span></div>
+                            <div class="method" style="color: #f44336; font-size: 9px;">▶ 2-4% based on electric</div>
+                            <div class="method" style="color: #999; font-size: 9px;">... extends Vehicle</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ElectricBike Class -->
+                <div class="class-box new-color">
+                    <div class="class-header">
+                        <span class="class-name">ElectricBike</span>
+                        <span class="new-tag">NEW</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">-</span>batteryRange: <span class="type">int</span> [km]</div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>displayDetails()* : <span class="type">void</span></div>
+                            <div class="method" style="color: #999; font-size: 9px;">... extends Bike</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Engine Class -->
+                <div class="class-box engine-color">
+                    <div class="class-header">
+                        <span class="class-name">Engine</span>
+                        <span class="new-tag">NEW</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">-</span>engineNumber: <span class="type">int</span></div>
+                            <div class="attribute"><span class="visibility">-</span>horsepower: <span class="type">double</span></div>
+                            <div class="attribute"><span class="visibility">-</span>fuelType: <span class="type">string</span></div>
+                            <div class="attribute"><span class="visibility">-</span>transmissionType: <span class="type">string</span></div>
+                            <div class="attribute"><span class="visibility">-</span>capacity: <span class="type">double</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>displayEngineInfo() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>isAutomatic() : <span class="type">bool</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- USER HIERARCHY SECTION -->
+        <div class="section-group">
+            <div class="group-title">👥 USER HIERARCHY - Implements IUser</div>
+            <div class="group-container">
+                <!-- User Abstract Base -->
+                <div class="class-box user-color">
+                    <div class="class-header">
+                        <span class="class-name abstract">User</span>
+                        <span class="interface-tag">Abstract</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">#</span>userID: <span class="type">int</span> <span class="const-marker">[const]</span></div>
+                            <div class="attribute"><span class="visibility">#</span>name: <span class="type">string</span></div>
+                            <div class="attribute"><span class="visibility">#</span>email: <span class="type">string</span></div>
+                            <div class="attribute"><span class="visibility">#</span>phone: <span class="type">string</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>getRole()* : <span class="type">string</span></div>
+                            <div class="method"><span class="visibility">+</span>displayDashboard()* : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>authenticate(secret) : <span class="type">bool</span></div>
+                            <div class="method"><span class="visibility">+</span>getName() : <span class="type">string</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Seller Class -->
+                <div class="class-box user-color">
+                    <div class="class-header">
+                        <span class="class-name">Seller</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">#</span>myListings[20]: <span class="type">Listing*</span> ◇</div>
+                            <div class="attribute"><span class="visibility">#</span>listingCount: <span class="type">int</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>getRole() : "Seller"</div>
+                            <div class="method"><span class="visibility">+</span>createListing() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>updateListing() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>deleteListing() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>viewMyListings() : <span class="type">void</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- VerifiedSeller Class -->
+                <div class="class-box new-color">
+                    <div class="class-header">
+                        <span class="class-name">VerifiedSeller</span>
+                        <span class="new-tag">NEW</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">-</span>isVerified: <span class="type">bool</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>getRole() : "VerifiedSeller"</div>
+                            <div class="method"><span class="visibility">+</span>displayDashboard()* : <span class="type">void</span></div>
+                            <div class="method" style="color: #999; font-size: 9px;">... extends Seller</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Buyer Class -->
+                <div class="class-box user-color">
+                    <div class="class-header">
+                        <span class="class-name">Buyer</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">#</span>favorites[10]: <span class="type">Listing*</span> ◇</div>
+                            <div class="attribute"><span class="visibility">#</span>favCount: <span class="type">int</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>getRole() : "Buyer"</div>
+                            <div class="method"><span class="visibility">+</span>addToFavorites() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>removeFromFavorites() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>viewFavorites() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>sendMessage() : <span class="type">void</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PremiumBuyer Class -->
+                <div class="class-box new-color">
+                    <div class="class-header">
+                        <span class="class-name">PremiumBuyer</span>
+                        <span class="new-tag">NEW</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">-</span>loyaltyPoints: <span class="type">int</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>getRole() : "PremiumBuyer"</div>
+                            <div class="method"><span class="visibility">+</span>displayDashboard()* : <span class="type">void</span></div>
+                            <div class="method" style="color: #999; font-size: 9px;">... extends Buyer</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Admin Class -->
+                <div class="class-box user-color">
+                    <div class="class-header">
+                        <span class="class-name">Admin</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">-</span><span class="static">totalApprovedListings</span>: <span class="type">int</span></div>
+                            <div class="attribute"><span class="visibility">-</span>role: <span class="type">string</span></div>
+                            <div class="attribute"><span class="visibility">-</span>password: <span class="type">string</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>approveListing() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>removeListing() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>viewAllListings() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span><span class="static">getApprovedCount()</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SuperAdmin Class -->
+                <div class="class-box new-color">
+                    <div class="class-header">
+                        <span class="class-name">SuperAdmin</span>
+                        <span class="new-tag">NEW</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>displayDashboard()* : <span class="type">void</span></div>
+                            <div class="method" style="color: #4CAF50; font-size: 9px;">▶ Global moderation access</div>
+                            <div class="method" style="color: #999; font-size: 9px;">... extends Admin</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- LISTING & MARKETPLACE SECTION -->
+        <div class="section-group">
+            <div class="group-title">📝 LISTING & MARKETPLACE - Implements IListing</div>
+            <div class="group-container">
+                <!-- Listing Abstract Base -->
+                <div class="class-box listing-color">
+                    <div class="class-header">
+                        <span class="class-name abstract">Listing</span>
+                        <span class="interface-tag">Abstract</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">-</span>listingID: <span class="type">int</span> <span class="const-marker">[const]</span></div>
+                            <div class="attribute"><span class="visibility">-</span>car: <span class="type">Car</span> ◆</div>
+                            <div class="attribute"><span class="visibility">-</span>seller: <span class="type">Seller*</span> ◇</div>
+                            <div class="attribute"><span class="visibility">-</span>status: <span class="type">string</span></div>
+                            <div class="attribute"><span class="visibility">-</span>postDate: <span class="type">string</span></div>
+                            <div class="attribute"><span class="visibility">-</span>isApproved: <span class="type">bool</span></div>
+                            <div class="attribute"><span class="visibility">-</span><span class="static">totalListings</span>: <span class="type">int</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>publish()* : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>close() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>approveListing() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>markAsSold() : <span class="type">void</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FeaturedListing Class -->
+                <div class="class-box new-color">
+                    <div class="class-header">
+                        <span class="class-name">FeaturedListing</span>
+                        <span class="new-tag">NEW</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">-</span>boostLevel: <span class="type">int</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>publish()* : <span class="type">void</span></div>
+                            <div class="method" style="color: #f44336; font-size: 9px;">▶ Status = "Featured"</div>
+                            <div class="method"><span class="visibility">+</span>displayListing()* : <span class="type">void</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- UrgentListing Class -->
+                <div class="class-box new-color">
+                    <div class="class-header">
+                        <span class="class-name">UrgentListing</span>
+                        <span class="new-tag">NEW</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>publish()* : <span class="type">void</span></div>
+                            <div class="method" style="color: #f44336; font-size: 9px;">▶ Status = "Urgent"</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Message Class -->
+                <div class="class-box message-color">
+                    <div class="class-header">
+                        <span class="class-name">Message</span>
+                        <span class="new-tag">NEW</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">-</span>messageID: <span class="type">int</span></div>
+                            <div class="attribute"><span class="visibility">-</span>sender: <span class="type">Buyer*</span></div>
+                            <div class="attribute"><span class="visibility">-</span>receiver: <span class="type">Seller*</span></div>
+                            <div class="attribute"><span class="visibility">-</span>content: <span class="type">string</span></div>
+                            <div class="attribute"><span class="visibility">-</span>date: <span class="type">string</span></div>
+                            <div class="attribute"><span class="visibility">-</span>isRead: <span class="type">bool</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>sendMessage() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>markAsRead() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>editMessage() : <span class="type">void</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Review Class -->
+                <div class="class-box message-color">
+                    <div class="class-header">
+                        <span class="class-name">Review</span>
+                        <span class="new-tag">NEW</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">-</span>reviewID: <span class="type">int</span></div>
+                            <div class="attribute"><span class="visibility">-</span>reviewer: <span class="type">Buyer*</span></div>
+                            <div class="attribute"><span class="visibility">-</span>seller: <span class="type">Seller*</span></div>
+                            <div class="attribute"><span class="visibility">-</span>rating: <span class="type">int</span></div>
+                            <div class="attribute"><span class="visibility">-</span>comment: <span class="type">string</span></div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Methods:</div>
+                            <div class="method"><span class="visibility">+</span>giveRating() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>editReview() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>displayReview() : <span class="type">void</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- MarketPlace Class -->
+                <div class="class-box marketplace-color">
+                    <div class="class-header">
+                        <span class="class-name">MarketPlace</span>
+                        <span class="new-tag">NEW</span>
+                    </div>
+                    <div class="class-body">
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Attributes:</div>
+                            <div class="attribute"><span class="visibility">-</span>name: <span class="type">string</span></div>
+                            <div class="attribute"><span class="visibility">-</span>listings[100]: <span class="type">Listing*</span> ◇</div>
+                            <div class="attribute"><span class="visibility">-</span>buyers[50]: <span class="type">Buyer*</span> ◇</div>
+                            <div class="attribute"><span class="visibility">-</span>sellers[50]: <span class="type">Seller*</span> ◇</div>
+                            <div class="attribute"><span class="visibility">-</span>admin: <span class="type">Admin*</span> ◇</div>
+                        </div>
+                        <div class="attributes">
+                            <div style="font-weight: bold; margin-bottom: 4px;">Key Methods:</div>
+                            <div class="method"><span class="visibility">+</span>addListing() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>searchByBrand() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>searchByPrice() : <span class="type">void</span></div>
+                            <div class="method"><span class="visibility">+</span>registerBuyer/Seller() : <span class="type">void</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- RELATIONSHIPS SECTION -->
+    <div class="relationships-section">
+        <div class="section-title">🔗 KEY RELATIONSHIPS & DESIGN PATTERNS</div>
+        <div class="relationship-grid">
+            <div class="rel-box">
+                <div class="rel-title">◆ COMPOSITION (Strong Ownership)</div>
+                <div class="rel-detail">
+                    Car ◆ Vehicle<br>
+                    Car ◆ Engine<br>
+                    Listing ◆ Car<br>
+                    <span style="color: #666;">(Destroyed together)</span>
+                </div>
+            </div>
+            
+            <div class="rel-box">
+                <div class="rel-title">◇ AGGREGATION (Weak Reference)</div>
+                <div class="rel-detail">
+                    Seller ◇ Listing[20]<br>
+                    Buyer ◇ Listing[10]<br>
+                    MarketPlace ◇ {Listing, Buyer, Seller, Admin}<br>
+                    <span style="color: #666;">(Object survives)</span>
+                </div>
+            </div>
+            
+            <div class="rel-box">
+                <div class="rel-title">—|▶ INHERITANCE (Extends)</div>
+                <div class="rel-detail">
+                    Car, Bike → Vehicle<br>
+                    SportsCar → Car | ElectricBike → Bike<br>
+                    Seller, Buyer, Admin → User<br>
+                    VerifiedSeller → Seller | PremiumBuyer → Buyer<br>
+                    SuperAdmin → Admin<br>
+                    FeaturedListing, UrgentListing → Listing
+                </div>
+            </div>
+            
+            <div class="rel-box">
+                <div class="rel-title">⟲ INTERFACE IMPLEMENTATION</div>
+                <div class="rel-detail">
+                    Vehicle implements IVehicle<br>
+                    User implements IUser<br>
+                    Listing implements IListing<br>
+                    Message implements IMessageService
+                </div>
+            </div>
+            
+            <div class="rel-box">
+                <div class="rel-title">🔐 FRIEND DECLARATIONS</div>
+                <div class="rel-detail">
+                    Admin is friend of Listing<br>
+                    grantSpecialDiscount() is friend<br>
+                    <span style="color: #666;">(Access private members)</span>
+                </div>
+            </div>
+            
+            <div class="rel-box">
+                <div class="rel-title">📊 STATIC MEMBERS</div>
+                <div class="rel-detail">
+                    Listing::totalListings<br>
+                    Admin::totalApprovedListings<br>
+                    MarketPlace::totalUsers<br>
+                    <span style="color: #666;">(Class-level counters)</span>
+                </div>
+            </div>
+            
+            <div class="rel-box">
+                <div class="rel-title">📈 POLYMORPHISM & VIRTUAL</div>
+                <div class="rel-detail">
+                    Vehicle: displayDetails()*, calculateTax()*<br>
+                    User: getRole()*, displayDashboard()*<br>
+                    Listing: publish()*, displayListing()*<br>
+                    <span style="color: #666;">(*Pure/Virtual methods)</span>
+                </div>
+            </div>
+            
+            <div class="rel-box">
+                <div class="rel-title">⚙️ OPERATOR OVERLOADING</div>
+                <div class="rel-detail">
+                    Vehicle: + (price calc)<br>
+                    Car/Bike: + (merge)<br>
+                    Message: + (concat)<br>
+                    Listing: + (addon)<br>
+                    Stream ops: << , >>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- INFO NOTE -->
+    <div class="info-note">
+        ✓ <strong>Complete Extended UML Diagram</strong> | All classes from C++ implementation mapped with attributes & methods | Interactive hover effects | Fully responsive layout<br>
+        <strong>Legend:</strong> * = Pure Virtual Method | ◆ = Composition | ◇ = Aggregation | —|▶ = Inheritance | [const] = Constant attribute | [static] = Class member
+    </div>
+</body>
+</html>
